@@ -1,10 +1,10 @@
-// Função que calcula o saldo e define o nível rankeado
+// 1. FUNÇÃO: Encapsula a lógica de cálculo e decisão
 function calcularNivel(vitorias, derrotas) {
-    // Calcula o saldo de partidas rankeadas
+    // OPERADORES ARITMÉTICOS: Subtração para obter o saldo
     let saldoVitorias = vitorias - derrotas;
     let nivel = "";
 
-    // Estrutura de decisão para determinar o nível baseado nas VITÓRIAS
+    // ESTRUTURA DE DECISÃO & OPERADORES LÓGICOS (>=, <=, &&)
     if (vitorias < 10) {
         nivel = "Ferro";
     } else if (vitorias >= 11 && vitorias <= 20) {
@@ -21,13 +21,28 @@ function calcularNivel(vitorias, derrotas) {
         nivel = "Imortal";
     }
 
-    // Retorna a mensagem formatada
-    return `O Herói tem de saldo de ${saldoVictorias} está no nível de ${nivel}`;
+    // RETORNO DA FUNÇÃO: Envia a string formatada de volta
+    return `O Herói tem de saldo de ${saldoVitorias} está no nível de ${nivel}`;
 }
 
-// Entrada dos dados (Lendo vitórias e derrotas sequencialmente)
-let vitorias = parseInt(gets());
-let derrotas = parseInt(gets());
+// 2. VARIÁVEIS: Array (lista) contendo dados de múltiplos heróis para testar
+const listaDePartidas = [
+    { vitorias: 8, derrotas: 2 },    // Ferro
+    { vitorias: 15, derrotas: 5 },   // Bronze
+    { vitorias: 45, derrotas: 12 },  // Prata
+    { vitorias: 72, derrotas: 30 },  // Ouro
+    { vitorias: 120, derrotas: 40 }  // Imortal
+];
 
-// Executa a função e exibe o resultado no STDOUT
-console.log(calcularNivel(vitorias, derrotas));
+console.log("--- PROCESSANDO RANGOS DOS HERÓIS ---");
+
+// 3. LAÇO DE REPETIÇÃO: Percorre cada elemento da lista automaticamente
+for (let i = 0; i < listaDePartidas.length; i++) {
+    let heroiAtual = listaDePartidas[i];
+    
+    // CHAMADA DA FUNÇÃO: Passa os parâmetros de cada iteração do laço
+    let resultado = calcularNivel(heroiAtual.vitorias, heroiAtual.derrotas);
+    
+    // SAÍDA PADRÃO
+    console.log(resultado);
+}
